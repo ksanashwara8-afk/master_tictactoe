@@ -25,8 +25,10 @@ function setup() {
     const gridsCoords = gr.createGrids(board);
     const moves = gm.createMoves(board.grids);
     const gridsWon = gm.createMoves(1);
-    let currentPlayer = "player1";
-    let currentGrid = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let currentState = {
+        currentPlayer: "player1",
+        currentGrid: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    };
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.WIDTH, screen.HEIGHT, screen.TITLE);
@@ -38,22 +40,46 @@ function setup() {
         gridsCoords,
         moves,
         gridsWon,
-        currentGrid,
-        currentPlayer,
+        currentState,
     };
 }
 
+function isItEmpty(selectedCell, moves) {
+    for (const move of Object.values(moves)) {
+        if (move.includes(selectedCell)) return false;
+    }
+
+    return true;
+}
+
+function makeTheMove(moves, currentPlayer, selectedGrid, selectedCell) {
+    moves[selectedGrid][currentPlayer].push(selectedCell);
+}
+
 function update(world) {
-    const { board, gridsCoords, currentGrid } = world;
+    const { board, gridsCoords, currentState, moves, gridsWon } = world;
+    const { currentGrid, currentPlayer } = currentState;
     if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
         const pos = r.GetMousePosition();
         const selectedGrid = gr.getGrid(pos, board);
-        const selectedCell = gr.getCell(pos, gridsCoords[selectedGrid]);
 
-        // if (!currentGrid[selectedGrid]) return;
-        // if (!selectedGrid[selectedCell]) return;
+        if (!currentGrid.includes(selectedGrid)) return;
+
+        const selectedCell = gr.getCell(pos, gridsCoords[selectedGrid]);
+        if (!isItEmpty(selectedCell, moves[selectedGrid])) return;
+
+        makeTheMove(moves, currentPlayer, selectedGrid, selectedCell);
+        currentState.currentPlayer =
+            currentPlayer === "player1" ? "player2" : "player1";
+        console.log(gridsWon);
+
+        currentState.currentGrid = gridsWon.includes(selectedCell)
+            ? [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(
+                  (element) => !gridsWon.includes(element),
+              )
+            : [selectedCell];
+
         console.log(selectedGrid, selectedCell);
-        // console.log(gridsCoords[selectedGrid]);
     }
 }
 
