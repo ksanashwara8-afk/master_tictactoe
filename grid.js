@@ -27,6 +27,16 @@ const getGrid = (pos, { x, y, width, height }) => {
     return col * 3 + row;
 };
 
+const getCell = (pos, grid) => {
+    const { x, y, width, height } = grid[0];
+    // console.log(grid[0]);
+    // console.log(width, height);
+
+    const row = Math.floor((pos.x - x) / width);
+    const col = Math.floor((pos.y - y) / height);
+    return col * 3 + row;
+};
+
 function drawGrids(grids) {
     for (let i = 0; i < grids.length; i++) {
         for (let j = 0; j < grids.length; j++) {
@@ -39,5 +49,6 @@ function drawGrids(grids) {
 module.exports = {
     createGrids,
     getGrid,
+    getCell,
     drawGrids,
 };

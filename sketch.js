@@ -44,11 +44,16 @@ function setup() {
 }
 
 function update(world) {
-    const { board } = world;
+    const { board, gridsCoords, currentGrid } = world;
     if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
         const pos = r.GetMousePosition();
         const selectedGrid = gr.getGrid(pos, board);
-        console.log(selectedGrid);
+        const selectedCell = gr.getCell(pos, gridsCoords[selectedGrid]);
+
+        if (selectedGrid in currentGrid) return;
+        if (selectedCell in selectedGrid) return;
+        // console.log(selectedGrid, selectedCell);
+        console.log(gridsCoords[selectedGrid]);
     }
 }
 
