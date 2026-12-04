@@ -1,4 +1,6 @@
 const r = require("raylib");
+const gr = require("./grid");
+const gm = require("./game");
 
 function running() {
     return !r.WindowShouldClose();
@@ -17,48 +19,18 @@ function setup() {
         width: 630,
         height: 630,
         color: r.GRAY,
-        grids: 8,
+        grids: 9,
         cellSize: 60,
     };
-    const gridsCoords = createCells(board);
-
-    console.log(gridsCoords);
+    const gridsCoords = gr.createGrids(board);
+    const gridsWon = gm.createMoves(1);
+    const moves = gm.createMoves(board.grids);
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.WIDTH, screen.HEIGHT, screen.TITLE);
     r.SetTargetFPS(screen.FPS);
 
-    return { screen, board, gridsCoords };
-}
-
-function createCells(board) {
-    const cellSize = board.width / board.grids;
-    const grids = [];
-
-    for (let i = 0; i < board.grids; i++) {
-        grids.push([]);
-        for (let j = 0; j < board.grids; j++) {
-            grids[i][j] = {
-                x: board.x + i * cellSize,
-                y: board.y + j * cellSize,
-                height: board.height / board.grids,
-                width: board.width / board.grids,
-                thickness: 2,
-                color: r.BLACK,
-            };
-        }
-    }
-
-    return grids;
-}
-
-function drawGrids(grids) {
-    for (let i = 0; i < grids.length; i++) {
-        for (let j = 0; j < grids.length; j++) {
-            const { thickness, color } = grids[i][j];
-            r.DrawRectangleLinesEx(grids[i][j], thickness, color);
-        }
-    }
+    return { screen, board, gridsCoords, moves };
 }
 
 function update(world) {}
@@ -70,7 +42,8 @@ function draw(world) {
     r.ClearBackground(r.WHITE);
 
     r.DrawRectangleRec(board, color);
-    drawGrids(gridsCoords);
+    gr.drawGrids(gridsCoords);
+    gm.drawMoves(gridsCoords, world.moves);
 
     r.EndDrawing();
 }
