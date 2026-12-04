@@ -72,9 +72,40 @@ const isItWon = (grid, gridsWon) => {
     return false;
 };
 
+const drawSeparators = (gridsCoords) => {
+    const point1 = {
+        x: gridsCoords[0][2].x + gridsCoords[0][2].width,
+        y: gridsCoords[0][2].y,
+    };
+    const point2 = {
+        x: gridsCoords[0][2].x + gridsCoords[0][2].width,
+        y: gridsCoords[8][8].y + gridsCoords[0][2].width,
+    };
+
+    r.DrawLineEx(point1, point2, 3, r.VIOLET);
+};
+
+const drawGridWon = (coords, gridsWon) => {
+    for (const player of Object.keys(gridsWon)) {
+        const symbol = player === "player1" ? "X" : "O";
+        const color = player === "player1" ? r.RED : r.BLUE;
+
+        for (grid of gridsWon[player]) {
+            const coord = {
+                x: coords[grid][0].x + 40,
+                y: coords[grid][0].y + 10,
+            };
+
+            r.DrawText(symbol, coord.x + 10, coord.y + 10, 200, color);
+        }
+    }
+};
+
 module.exports = {
     createMoves,
     drawMoves,
     checkForWin,
     isItWon,
+    drawSeparators,
+    drawGridWon,
 };

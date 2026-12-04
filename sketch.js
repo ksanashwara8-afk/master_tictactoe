@@ -18,7 +18,7 @@ function setup() {
         y: 50,
         width: 630,
         height: 630,
-        color: r.GRAY,
+        color: r.WHITE,
         grids: 9,
         cellSize: 60,
     };
@@ -26,10 +26,13 @@ function setup() {
     const moves = gm.createMoves(board.grids);
     const gridsWon = gm.createMoves(1);
     gridsWon[0].draw = [];
+    gridsWon[0].player1 = [0, 2, 3, 7];
+    gridsWon[0].player2 = [1, 4, 5, 6, 8];
     let currentState = {
         currentPlayer: "player1",
         currentGrid: [0, 1, 2, 3, 4, 5, 6, 7, 8],
-        gameOver: false,
+        gameOver: true,
+        winner: "none",
     };
 
     r.SetTraceLogLevel(r.LOG_NONE);
@@ -80,7 +83,14 @@ function update(world) {
 
             if (gm.checkForWin(gridsWon[0], currentPlayer)) {
                 currentState.gameOver = true;
+                currentState.winner = currentPlayer;
             }
+        } else if (
+            moves[selectedGrid][player1].length +
+                moves[selectedGrid][player2].length ===
+            9
+        ) {
+            gridsWon[0]["draw"].push(selectedGrid);
         }
 
         currentState.currentPlayer =
@@ -94,15 +104,34 @@ function update(world) {
     }
 }
 
+const drawGameOver = (winner) => {
+    let symbol = winner === "player1" ? "X" : "O";
+    let color = winner === "player1" ? r.RED : r.BLUE;
+    let result = "won";
+
+    if (winner === "none") {
+        symbol = "";
+        color = r.GRAY;
+        result = "draw";
+    }
+
+    r.DrawText(`${symbol} ${result}`, 340, 10, 50, color);
+};
+
 function draw(world) {
-    const { board, gridsCoords, moves } = world;
+    const { board, gridsCoords, moves, gridsWon } = world;
     const { color } = board;
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
 
     r.DrawRectangleRec(board, color);
     gr.drawGrids(gridsCoords);
+    gm.drawGridWon(gridsCoords, gridsWon[0]);
     gm.drawMoves(gridsCoords, moves);
+    gm.drawSeparators(gridsCoords);
+    if (world.currentState.gameOver) {
+        drawGameOver(world.currentState.winner);
+    }
 
     r.EndDrawing();
 }
