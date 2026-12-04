@@ -73,16 +73,52 @@ const isItWon = (grid, gridsWon) => {
 };
 
 const drawSeparators = (gridsCoords) => {
-    const point1 = {
-        x: gridsCoords[0][2].x + gridsCoords[0][2].width,
-        y: gridsCoords[0][2].y,
-    };
-    const point2 = {
-        x: gridsCoords[0][2].x + gridsCoords[0][2].width,
-        y: gridsCoords[8][8].y + gridsCoords[0][2].width,
+    const line1 = {
+        point1: {
+            x: gridsCoords[0][2].x + gridsCoords[0][2].width,
+            y: gridsCoords[0][2].y,
+        },
+        point2: {
+            x: gridsCoords[0][2].x + gridsCoords[0][2].width,
+            y: gridsCoords[8][8].y + gridsCoords[0][2].width,
+        },
     };
 
-    r.DrawLineEx(point1, point2, 3, r.VIOLET);
+    const line2 = {
+        point1: {
+            x: gridsCoords[1][2].x + gridsCoords[2][2].width,
+            y: gridsCoords[0][2].y,
+        },
+        point2: {
+            x: gridsCoords[1][2].x + gridsCoords[2][2].width,
+            y: gridsCoords[8][8].y + gridsCoords[2][2].width,
+        },
+    };
+    const line3 = {
+        point1: {
+            x: gridsCoords[3][0].x,
+            y: gridsCoords[3][0].y,
+        },
+        point2: {
+            x: gridsCoords[5][2].x + gridsCoords[5][2].width,
+            y: gridsCoords[3][0].y,
+        },
+    };
+    const line4 = {
+        point1: {
+            x: gridsCoords[6][0].x,
+            y: gridsCoords[6][0].y,
+        },
+        point2: {
+            x: gridsCoords[8][2].x + gridsCoords[8][2].width,
+            y: gridsCoords[8][2].y,
+        },
+    };
+
+    r.DrawLineEx(line1.point1, line1.point2, 5, r.BLACK);
+    r.DrawLineEx(line2.point1, line2.point2, 5, r.BLACK);
+    r.DrawLineEx(line3.point1, line3.point2, 5, r.BLACK);
+    r.DrawLineEx(line4.point1, line4.point2, 5, r.BLACK);
 };
 
 const drawGridWon = (coords, gridsWon) => {

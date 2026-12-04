@@ -18,7 +18,7 @@ function setup() {
         y: 50,
         width: 630,
         height: 630,
-        color: r.WHITE,
+        color: r.LIGHTGRAY,
         grids: 9,
         cellSize: 60,
     };
@@ -26,8 +26,6 @@ function setup() {
     const moves = gm.createMoves(board.grids);
     const gridsWon = gm.createMoves(1);
     gridsWon[0].draw = [];
-    gridsWon[0].player1 = [0, 1, 3, 5];
-    gridsWon[0].player2 = [2, 4, 7];
 
     let currentState = {
         currentPlayer: "player1",

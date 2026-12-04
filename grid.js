@@ -15,7 +15,7 @@ function createGrids(board) {
                     Math.floor(j / 3) * cellSize,
                 height: board.height / board.grids,
                 width: board.width / board.grids,
-                thickness: 2,
+                thickness: 1,
                 color: r.BLACK,
             };
         }
