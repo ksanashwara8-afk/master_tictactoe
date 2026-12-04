@@ -87,8 +87,13 @@ const drawSeparators = (gridsCoords) => {
 
 const drawGridWon = (coords, gridsWon) => {
     for (const player of Object.keys(gridsWon)) {
-        const symbol = player === "player1" ? "X" : "O";
-        const color = player === "player1" ? r.RED : r.BLUE;
+        let symbol = player === "player1" ? "X" : "O";
+        let color = player === "player1" ? r.RED : r.BLUE;
+
+        if (player === "draw") {
+            symbol = "D";
+            color = r.GRAY;
+        }
 
         for (grid of gridsWon[player]) {
             const coord = {

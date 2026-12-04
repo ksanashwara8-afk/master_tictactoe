@@ -26,12 +26,13 @@ function setup() {
     const moves = gm.createMoves(board.grids);
     const gridsWon = gm.createMoves(1);
     gridsWon[0].draw = [];
-    gridsWon[0].player1 = [0, 2, 3, 7];
-    gridsWon[0].player2 = [1, 4, 5, 6, 8];
+    gridsWon[0].player1 = [0, 1, 3, 5];
+    gridsWon[0].player2 = [2, 4, 7];
+
     let currentState = {
         currentPlayer: "player1",
         currentGrid: [0, 1, 2, 3, 4, 5, 6, 7, 8],
-        gameOver: true,
+        gameOver: false,
         winner: "none",
     };
 
@@ -62,11 +63,19 @@ function makeTheMove(moves, currentPlayer, selectedGrid, selectedCell) {
 }
 
 function update(world) {
+    const { board, gridsCoords, currentState, moves, gridsWon } = world;
+    const { currentGrid, currentPlayer } = currentState;
     if (world.currentState.gameOver) {
         return;
     }
-    const { board, gridsCoords, currentState, moves, gridsWon } = world;
-    const { currentGrid, currentPlayer } = currentState;
+    const gridsPlayed =
+        gridsWon[0]["player1"].length +
+        gridsWon[0]["player2"].length +
+        gridsWon[0]["draw"].length;
+    if (gridsPlayed === 9) {
+        world.currentState.gameOver = true;
+    }
+
     if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
         const pos = r.GetMousePosition();
         const selectedGrid = gr.getGrid(pos, board);
@@ -86,8 +95,8 @@ function update(world) {
                 currentState.winner = currentPlayer;
             }
         } else if (
-            moves[selectedGrid][player1].length +
-                moves[selectedGrid][player2].length ===
+            moves[selectedGrid]["player1"].length +
+                moves[selectedGrid]["player2"].length ===
             9
         ) {
             gridsWon[0]["draw"].push(selectedGrid);
