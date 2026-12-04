@@ -23,27 +23,44 @@ function setup() {
         cellSize: 60,
     };
     const gridsCoords = gr.createGrids(board);
-    const gridsWon = gm.createMoves(1);
     const moves = gm.createMoves(board.grids);
+    const gridsWon = gm.createMoves(1);
+    let currentPlayer = "player1";
+    let currentGrid = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.WIDTH, screen.HEIGHT, screen.TITLE);
     r.SetTargetFPS(screen.FPS);
 
-    return { screen, board, gridsCoords, moves };
+    return {
+        screen,
+        board,
+        gridsCoords,
+        moves,
+        gridsWon,
+        currentGrid,
+        currentPlayer,
+    };
 }
 
-function update(world) {}
+function update(world) {
+    const { board } = world;
+    if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
+        const pos = r.GetMousePosition();
+        const selectedGrid = gr.getGrid(pos, board);
+        console.log(selectedGrid);
+    }
+}
 
 function draw(world) {
-    const { board, gridsCoords } = world;
+    const { board, gridsCoords, moves } = world;
     const { color } = board;
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
 
     r.DrawRectangleRec(board, color);
     gr.drawGrids(gridsCoords);
-    gm.drawMoves(gridsCoords, world.moves);
+    gm.drawMoves(gridsCoords, moves);
 
     r.EndDrawing();
 }

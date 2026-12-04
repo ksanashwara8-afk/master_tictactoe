@@ -1,5 +1,5 @@
 const r = require("raylib");
-const { draw } = require("./sketch");
+// const { draw } = require("./sketch");
 
 const createMoves = (gridsCount) => {
     const moves = [];

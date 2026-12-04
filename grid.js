@@ -21,6 +21,12 @@ function createGrids(board) {
     return grids;
 }
 
+const getGrid = (pos, { x, y, width, height }) => {
+    const row = Math.floor((pos.x - x) / (width / 3));
+    const col = Math.floor((pos.y - y) / (height / 3));
+    return col * 3 + row;
+};
+
 function drawGrids(grids) {
     for (let i = 0; i < grids.length; i++) {
         for (let j = 0; j < grids.length; j++) {
@@ -32,5 +38,6 @@ function drawGrids(grids) {
 
 module.exports = {
     createGrids,
+    getGrid,
     drawGrids,
 };
