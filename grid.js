@@ -8,8 +8,11 @@ function createGrids(board) {
         grids.push([]);
         for (let j = 0; j < board.grids; j++) {
             grids[i][j] = {
-                x: board.x + i * cellSize,
-                y: board.y + j * cellSize,
+                x: board.x + cellSize * 3 * (i % 3) + (j % 3) * cellSize,
+                y:
+                    board.y +
+                    Math.floor(i / 3) * (cellSize * 3) +
+                    Math.floor(j / 3) * cellSize,
                 height: board.height / board.grids,
                 width: board.width / board.grids,
                 thickness: 2,

@@ -50,10 +50,10 @@ function update(world) {
         const selectedGrid = gr.getGrid(pos, board);
         const selectedCell = gr.getCell(pos, gridsCoords[selectedGrid]);
 
-        if (selectedGrid in currentGrid) return;
-        if (selectedCell in selectedGrid) return;
-        // console.log(selectedGrid, selectedCell);
-        console.log(gridsCoords[selectedGrid]);
+        // if (!currentGrid[selectedGrid]) return;
+        // if (!selectedGrid[selectedCell]) return;
+        console.log(selectedGrid, selectedCell);
+        // console.log(gridsCoords[selectedGrid]);
     }
 }
 
