@@ -25,9 +25,11 @@ function setup() {
     const gridsCoords = gr.createGrids(board);
     const moves = gm.createMoves(board.grids);
     const gridsWon = gm.createMoves(1);
+    gridsWon[0].draw = [];
     let currentState = {
         currentPlayer: "player1",
         currentGrid: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        gameOver: false,
     };
 
     r.SetTraceLogLevel(r.LOG_NONE);
@@ -57,6 +59,9 @@ function makeTheMove(moves, currentPlayer, selectedGrid, selectedCell) {
 }
 
 function update(world) {
+    if (world.currentState.gameOver) {
+        return;
+    }
     const { board, gridsCoords, currentState, moves, gridsWon } = world;
     const { currentGrid, currentPlayer } = currentState;
     if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
@@ -69,17 +74,23 @@ function update(world) {
         if (!isItEmpty(selectedCell, moves[selectedGrid])) return;
 
         makeTheMove(moves, currentPlayer, selectedGrid, selectedCell);
+
+        if (gm.checkForWin(moves[selectedGrid], currentPlayer)) {
+            gridsWon[0][currentPlayer].push(selectedGrid);
+
+            if (gm.checkForWin(gridsWon[0], currentPlayer)) {
+                currentState.gameOver = true;
+            }
+        }
+
         currentState.currentPlayer =
             currentPlayer === "player1" ? "player2" : "player1";
-        console.log(gridsWon);
 
-        currentState.currentGrid = gridsWon.includes(selectedCell)
+        currentState.currentGrid = gm.isItWon(selectedCell, gridsWon[0])
             ? [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(
-                  (element) => !gridsWon.includes(element),
+                  (element) => !gm.isItWon(element, gridsWon[0]),
               )
             : [selectedCell];
-
-        console.log(selectedGrid, selectedCell);
     }
 }
 

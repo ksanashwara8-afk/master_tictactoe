@@ -32,8 +32,6 @@ const getGrid = (pos, { x, y, width, height }) => {
 
 const getCell = (pos, grid) => {
     const { x, y, width, height } = grid[0];
-    // console.log(grid[0]);
-    // console.log(width, height);
 
     const row = Math.floor((pos.x - x) / width);
     const col = Math.floor((pos.y - y) / height);
