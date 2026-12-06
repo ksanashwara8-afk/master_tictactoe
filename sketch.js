@@ -40,6 +40,7 @@ function setup() {
         gameOver: false,
         winner: "none",
     };
+    const separators = gm.calculateSeparators(gridsCoords);
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.WIDTH, screen.HEIGHT, screen.TITLE);
@@ -52,6 +53,7 @@ function setup() {
         moves,
         gridsWon,
         currentState,
+        separators,
     };
 }
 
@@ -130,7 +132,15 @@ function changeCurrentState(currentState, selectedCell, gridsWon) {
 }
 
 function draw(world) {
-    const { screen, board, gridsCoords, moves, gridsWon, currentState } = world;
+    const {
+        separators,
+        screen,
+        board,
+        gridsCoords,
+        moves,
+        gridsWon,
+        currentState,
+    } = world;
     const { color } = board;
     r.BeginDrawing();
     r.ClearBackground(screen.color);
@@ -139,7 +149,7 @@ function draw(world) {
     gr.drawGrids(gridsCoords);
     gm.drawGridWon(gridsCoords, gridsWon);
     gm.drawMoves(gridsCoords, moves);
-    gm.drawSeparators(gridsCoords);
+    gm.drawSeparators(separators);
     if (world.currentState.gameOver) {
         gm.drawGameOver(world.currentState.winner);
     }

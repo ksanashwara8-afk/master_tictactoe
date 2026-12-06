@@ -67,7 +67,7 @@ const isItCompleted = (grid, gridsWon) => {
     return false;
 };
 
-const drawSeparators = (gridsCoords) => {
+function calculateSeparators(gridsCoords) {
     const line1 = {
         point1: {
             x: gridsCoords[0][2].x + gridsCoords[0][2].width,
@@ -109,6 +109,11 @@ const drawSeparators = (gridsCoords) => {
             y: gridsCoords[8][2].y,
         },
     };
+    return { line1, line2, line3, line4 };
+}
+
+const drawSeparators = (separators) => {
+    const { line1, line2, line3, line4 } = separators;
 
     r.DrawLineEx(line1.point1, line1.point2, 5, {
         r: 168,
@@ -204,4 +209,5 @@ module.exports = {
     drawGridWon,
     drawGameOver,
     drawCurrentGrids,
+    calculateSeparators,
 };
