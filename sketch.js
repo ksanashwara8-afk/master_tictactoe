@@ -12,6 +12,7 @@ function setup() {
         HEIGHT: 730,
         FPS: 60,
         TITLE: "Master TIC-TAC-TOE",
+        color: { r: 9, g: 13, b: 22, a: 255 },
     };
     const board = {
         x: 50,
@@ -129,10 +130,10 @@ function changeCurrentState(currentState, selectedCell, gridsWon) {
 }
 
 function draw(world) {
-    const { board, gridsCoords, moves, gridsWon, currentState } = world;
+    const { screen, board, gridsCoords, moves, gridsWon, currentState } = world;
     const { color } = board;
     r.BeginDrawing();
-    r.ClearBackground(r.WHITE);
+    r.ClearBackground(screen.color);
 
     r.DrawRectangleRec(board, color);
     gr.drawGrids(gridsCoords);

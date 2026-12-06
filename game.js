@@ -1,5 +1,4 @@
 const r = require("raylib");
-const gr = require("./grid");
 
 const drawSymbol = (coords, symbol, color) => {
     r.DrawText(
@@ -111,10 +110,30 @@ const drawSeparators = (gridsCoords) => {
         },
     };
 
-    r.DrawLineEx(line1.point1, line1.point2, 5, r.BLACK);
-    r.DrawLineEx(line2.point1, line2.point2, 5, r.BLACK);
-    r.DrawLineEx(line3.point1, line3.point2, 5, r.BLACK);
-    r.DrawLineEx(line4.point1, line4.point2, 5, r.BLACK);
+    r.DrawLineEx(line1.point1, line1.point2, 5, {
+        r: 168,
+        g: 85,
+        b: 247,
+        a: 255,
+    });
+    r.DrawLineEx(line2.point1, line2.point2, 5, {
+        r: 168,
+        g: 85,
+        b: 247,
+        a: 255,
+    });
+    r.DrawLineEx(line3.point1, line3.point2, 5, {
+        r: 168,
+        g: 85,
+        b: 247,
+        a: 255,
+    });
+    r.DrawLineEx(line4.point1, line4.point2, 5, {
+        r: 168,
+        g: 85,
+        b: 247,
+        a: 255,
+    });
 };
 
 const drawGridWon = (coords, gridsWon) => {
@@ -145,7 +164,7 @@ const drawGameOver = (winner) => {
 
     if (winner === "none") {
         symbol = "";
-        color = r.GRAY;
+        color = r.WHITE;
         result = "draw";
     }
 
@@ -157,7 +176,7 @@ const getGridCoords = (grid) => {
     const y = grid[0].y;
     const width = grid[0].width * Math.sqrt(grid.length);
     const height = grid[0].height * Math.sqrt(grid.length);
-    const color = r.RED;
+    const color = { r: 59, g: 7, b: 100, a: 70 };
     const thickness = 5;
     return {
         x,
@@ -172,11 +191,7 @@ const getGridCoords = (grid) => {
 const drawCurrentGrids = (gridsCoords, currentGrids) => {
     for (grid of currentGrids) {
         const gridCoords = getGridCoords(gridsCoords[grid]);
-        r.DrawRectangleLinesEx(
-            gridCoords,
-            gridCoords.thickness,
-            gridCoords.color,
-        );
+        r.DrawRectangleRec(gridCoords, gridCoords.color);
     }
 };
 
