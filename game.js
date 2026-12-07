@@ -1,25 +1,11 @@
 const r = require("raylib");
-// const { draw } = require("./sketch");
-
-const createMoves = (gridsCount) => {
-    const moves = [];
-
-    for (let i = 0; i < gridsCount; i++) {
-        moves[i] = {
-            player1: [],
-            player2: [],
-        };
-    }
-
-    return moves;
-};
 
 const drawSymbol = (coords, symbol, color) => {
     r.DrawText(
         symbol,
         coords.x + coords.width / 3,
         coords.y + coords.width / 3,
-        20,
+        40,
         color,
     );
 };
@@ -35,6 +21,15 @@ const drawMoves = (gridCoords, moves) => {
             }
         }
     }
+};
+
+const isItDraw = (gridsWon, totalGrids) => {
+    return (
+        gridsWon["player1"].length +
+            gridsWon["player2"].length +
+            gridsWon["draw"].length ===
+        totalGrids
+    );
 };
 
 const checkForWin = (moves, currentPlayer) => {
@@ -64,7 +59,7 @@ const checkForWin = (moves, currentPlayer) => {
     return false;
 };
 
-const isItWon = (grid, gridsWon) => {
+const isItCompleted = (grid, gridsWon) => {
     for (const player of Object.values(gridsWon)) {
         if (player.includes(grid)) return true;
     }
@@ -72,7 +67,7 @@ const isItWon = (grid, gridsWon) => {
     return false;
 };
 
-const drawSeparators = (gridsCoords) => {
+function calculateSeparators(gridsCoords) {
     const line1 = {
         point1: {
             x: gridsCoords[0][2].x + gridsCoords[0][2].width,
@@ -114,11 +109,36 @@ const drawSeparators = (gridsCoords) => {
             y: gridsCoords[8][2].y,
         },
     };
+    return { line1, line2, line3, line4 };
+}
 
-    r.DrawLineEx(line1.point1, line1.point2, 5, r.BLACK);
-    r.DrawLineEx(line2.point1, line2.point2, 5, r.BLACK);
-    r.DrawLineEx(line3.point1, line3.point2, 5, r.BLACK);
-    r.DrawLineEx(line4.point1, line4.point2, 5, r.BLACK);
+const drawSeparators = (separators) => {
+    const { line1, line2, line3, line4 } = separators;
+
+    r.DrawLineEx(line1.point1, line1.point2, 5, {
+        r: 168,
+        g: 85,
+        b: 247,
+        a: 255,
+    });
+    r.DrawLineEx(line2.point1, line2.point2, 5, {
+        r: 168,
+        g: 85,
+        b: 247,
+        a: 255,
+    });
+    r.DrawLineEx(line3.point1, line3.point2, 5, {
+        r: 168,
+        g: 85,
+        b: 247,
+        a: 255,
+    });
+    r.DrawLineEx(line4.point1, line4.point2, 5, {
+        r: 168,
+        g: 85,
+        b: 247,
+        a: 255,
+    });
 };
 
 const drawGridWon = (coords, gridsWon) => {
@@ -142,11 +162,52 @@ const drawGridWon = (coords, gridsWon) => {
     }
 };
 
+const drawGameOver = (winner) => {
+    let symbol = winner === "player1" ? "X" : "O";
+    let color = winner === "player1" ? r.RED : r.BLUE;
+    let result = "won";
+
+    if (winner === "none") {
+        symbol = "";
+        color = r.WHITE;
+        result = "draw";
+    }
+
+    r.DrawText(`${symbol} ${result}`, 340, 10, 50, color);
+};
+
+const getGridCoords = (grid) => {
+    const x = grid[0].x;
+    const y = grid[0].y;
+    const width = grid[0].width * Math.sqrt(grid.length);
+    const height = grid[0].height * Math.sqrt(grid.length);
+    const color = { r: 59, g: 7, b: 100, a: 70 };
+    const thickness = 5;
+    return {
+        x,
+        y,
+        width,
+        height,
+        color,
+        thickness,
+    };
+};
+
+const drawCurrentGrids = (gridsCoords, currentGrids) => {
+    for (grid of currentGrids) {
+        const gridCoords = getGridCoords(gridsCoords[grid]);
+        r.DrawRectangleRec(gridCoords, gridCoords.color);
+    }
+};
+
 module.exports = {
-    createMoves,
+    isItDraw,
     drawMoves,
     checkForWin,
-    isItWon,
+    isItCompleted,
     drawSeparators,
     drawGridWon,
+    drawGameOver,
+    drawCurrentGrids,
+    calculateSeparators,
 };

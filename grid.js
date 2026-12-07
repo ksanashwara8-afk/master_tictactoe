@@ -16,7 +16,7 @@ function createGrids(board) {
                 height: board.height / board.grids,
                 width: board.width / board.grids,
                 thickness: 1,
-                color: r.BLACK,
+                color: { r: 31, g: 41, b: 55, a: 255 },
             };
         }
     }
